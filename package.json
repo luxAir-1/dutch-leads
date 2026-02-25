@@ -1,0 +1,20 @@
+{
+  "name": "dutch-leads",
+  "version": "1.0.0",
+  "description": "Dutch Tech Companies B2B Lead Database",
+  "private": true,
+  "scripts": {
+    "dev": "node api/server.js",
+    "start": "node api/server.js",
+    "scrape": "node scripts/scraper.js",
+    "enrich": "node scripts/enrich-emails.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "dotenv": "^16.3.1",
+    "stripe": "^14.10.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

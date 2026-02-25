@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You - LeadBase.nl</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center">
+    <div class="max-w-md mx-auto text-center px-4">
+        <div class="w-20 h-20 gradient rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+        </div>
+        <h1 class="text-3xl font-bold text-gray-900 mb-4">Thank You!</h1>
+        <p class="text-gray-600 mb-6">Your order has been confirmed. Check your email for download instructions.</p>
+        <div id="download-section" class="bg-white rounded-xl p-6 card-shadow mb-6">
+            <h2 class="font-semibold mb-4">Your Download</h2>
+            <div id="plan-info" class="text-sm text-gray-500 mb-4"></div>
+            <button onclick="downloadFile()" class="w-full bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700 transition">
+                Download Database
+            </button>
+        </div>
+        <a href="/" class="text-purple-600 hover:underline">← Back to home</a>
+    </div>
+
+    <script>
+        // Get plan from URL
+        const params = new URLSearchParams(window.location.search);
+        const plan = params.get('plan') || 'starter';
+        const demo = params.get('demo');
+        
+        // Update UI
+        const planNames = {
+            starter: 'Starter - 100 Companies',
+            professional: 'Professional - 300 Companies',
+            enterprise: 'Enterprise - 500+ Companies'
+        };
+        document.getElementById('plan-info').textContent = planNames[plan] || plan;
+        
+        if (demo) {
+            document.getElementById('download-section').innerHTML = `
+                <div class="text-yellow-600 text-sm mb-4">⚠️ Demo Mode</div>
+                <p class="text-gray-600 text-sm">This is a demo. Set up Stripe to enable real purchases.</p>
+            `;
+        }
+        
+        function downloadFile() {
+            // In production, this would generate a signed download URL
+            const files = {
+                starter: 'dutch-tech-leads.csv',
+                professional: 'dutch-tech-leads-full.csv',
+                enterprise: 'dutch-tech-leads-premium.csv'
+            };
+            
+            // For demo, download the sample file
+            const link = document.createElement('a');
+            link.href = files[plan] || files.starter;
+            link.download = files[plan] || files.starter;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>

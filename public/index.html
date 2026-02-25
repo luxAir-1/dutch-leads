@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dutch Tech Leads | B2B Database for Sales</title>
+    <meta name="description" content="500+ verified Dutch tech company leads. Decision maker emails, tech stack, revenue data. Ready for cold outreach.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Stripe -->
+    <script src="https://js.stripe.com/v3/"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        'brand': {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    },
+                    fontSize: {
+                        // Type scale (1.25 ratio)
+                        'xs': ['0.75rem', { lineHeight: '1rem' }],
+                        'sm': ['0.875rem', { lineHeight: '1.25rem' }],
+                        'base': ['1rem', { lineHeight: '1.5rem' }],
+                        'lg': ['1.125rem', { lineHeight: '1.75rem' }],
+                        'xl': ['1.25rem', { lineHeight: '1.75rem' }],
+                        '2xl': ['1.5rem', { lineHeight: '2rem' }],
+                        '3xl': ['1.875rem', { lineHeight: '2.25rem' }],
+                        '4xl': ['2.25rem', { lineHeight: '2.5rem' }],
+                        '5xl': ['3rem', { lineHeight: '1.25' }],
+                        '6xl': ['3.75rem', { lineHeight: '1.1' }],
+                        '7xl': ['4.5rem', { lineHeight: '1' }],
+                    },
+                    spacing: {
+                        // Spacing scale (4px base)
+                        '0.5': '0.125rem',
+                        '1': '0.25rem',
+                        '2': '0.5rem',
+                        '3': '0.75rem',
+                        '4': '1rem',
+                        '5': '1.25rem',
+                        '6': '1.5rem',
+                        '8': '2rem',
+                        '10': '2.5rem',
+                        '12': '3rem',
+                        '16': '4rem',
+                        '20': '5rem',
+                        '24': '6rem',
+                        '32': '8rem',
+                        '40': '10rem',
+                        '48': '12rem',
+                        '56': '14rem',
+                        '64': '16rem',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Design Tokens */
+        :root {
+            --color-bg: #0a0a0b;
+            --color-surface: #141416;
+            --color-surface-2: #1c1c1f;
+            --color-border: #27272a;
+            --color-border-subtle: #1f1f23;
+            --color-text: #fafafa;
+            --color-text-secondary: #a1a1aa;
+            --color-text-muted: #71717a;
+            --color-accent: #8b5cf6;
+            --color-accent-hover: #a78bfa;
+            
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-2xl: 1.5rem;
+            --radius-full: 9999px;
+            
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.5);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.5);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.5);
+            --shadow-glow: 0 0 40px rgba(139, 92, 246, 0.15);
+        }
+        
+        body {
+            background: var(--color-bg);
+            color: var(--color-text);
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #6d28d9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-border {
+            background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+                        linear-gradient(135deg, #a78bfa, #6d28d9) border-box;
+            border: 1px solid transparent;
+        }
+        
+        .card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border-subtle);
+            border-radius: var(--radius-xl);
+        }
+        
+        .card-hover {
+            transition: all 0.2s ease;
+        }
+        
+        .card-hover:hover {
+            border-color: var(--color-border);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            border-radius: var(--radius-lg);
+            transition: all 0.15s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            color: white;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: var(--color-surface-2);
+            border: 1px solid var(--color-border);
+            color: var(--color-text);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--color-border-subtle);
+            border-color: var(--color-text-muted);
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border-radius: var(--radius-full);
+            background: rgba(139, 92, 246, 0.1);
+            color: #a78bfa;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-border);
+            border-radius: var(--radius-full);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-text-muted);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 border-b border-zinc-800/50 bg-zinc-950/80 backdrop-blur-xl">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-violet-700 flex items-center justify-center">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                    </svg>
+                </div>
+                <span class="font-semibold text-lg">Dutch Leads</span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-6">
+                <a href="#features" class="text-sm text-zinc-400 hover:text-white transition">Features</a>
+                <a href="#data" class="text-sm text-zinc-400 hover:text-white transition">Sample Data</a>
+                <a href="#pricing" class="text-sm text-zinc-400 hover:text-white transition">Pricing</a>
+            </div>
+            
+            <div class="flex items-center gap-3" id="auth-btn">
+                <button onclick="signInWithGoogle()" class="btn btn-secondary text-sm py-2 px-4">
+                    <svg class="w-4 h-4 mr-2" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    Sign in
+                </button>
+                <button onclick="scrollToPricing()" class="btn btn-primary text-sm py-2 px-4">
+                    Get Leads
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+        <!-- Background glow -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-violet-500/10 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-0 left-0 w-full h-64 bg-gradient-to-t from-zinc-950 to-transparent"></div>
+        </div>
+        
+        <div class="relative max-w-6xl mx-auto px-6 py-24 text-center">
+            <div class="animate-in">
+                <span class="badge mb-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-violet-400 mr-2"></span>
+                    Updated February 2026
+                </span>
+            </div>
+            
+            <h1 class="animate-in delay-100 text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6">
+                Dutch Tech Companies<br>
+                <span class="gradient-text">B2B Lead Database</span>
+            </h1>
+            
+            <p class="animate-in delay-200 text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto mb-10">
+                500+ verified leads. Decision maker emails, tech stack, revenue estimates. 
+                Everything you need to start selling today.
+            </p>
+            
+            <div class="animate-in delay-300 flex flex-col sm:flex-row gap-4 justify-center mb-16">
+                <button onclick="scrollToPricing()" class="btn btn-primary text-base py-3 px-8">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    Download Database
+                </button>
+                <a href="#data" class="btn btn-secondary text-base py-3 px-8">
+                    View Sample Data
+                </a>
+            </div>
+            
+            <!-- Stats -->
+            <div class="animate-in delay-400 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
+                <div class="card p-6 text-center">
+                    <div class="text-3xl font-bold mb-1">500+</div>
+                    <div class="text-sm text-zinc-500">Companies</div>
+                </div>
+                <div class="card p-6 text-center">
+                    <div class="text-3xl font-bold mb-1">850+</div>
+                    <div class="text-sm text-zinc-500">Emails</div>
+                </div>
+                <div class="card p-6 text-center">
+                    <div class="text-3xl font-bold mb-1">95%</div>
+                    <div class="text-sm text-zinc-500">Accuracy</div>
+                </div>
+                <div class="card p-6 text-center">
+                    <div class="text-3xl font-bold mb-1">2026</div>
+                    <div class="text-sm text-zinc-500">Updated</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-24 border-t border-zinc-800/50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Everything you need to close deals</h2>
+                <p class="text-zinc-400 max-w-xl mx-auto">Comprehensive data on Dutch tech companies, ready for your sales outreach.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card card-hover p-8">
+                    <div class="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Company Data</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">Name, website, industry, employee count, revenue estimate, founded year, HQ location.</p>
+                </div>
+                
+                <div class="card card-hover p-8">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Verified Emails</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">Direct emails for CEOs, CTOs, Founders. 95%+ deliverability guaranteed or money back.</p>
+                </div>
+                
+                <div class="card card-hover p-8">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Tech Stack</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">Languages, frameworks, hosting, tools. Know what they use before you pitch.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Data -->
+    <section id="data" class="py-24 border-t border-zinc-800/50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Sample Data</h2>
+                <p class="text-zinc-400">Here's what you'll get. Real companies, real contacts.</p>
+            </div>
+            
+            <div class="card overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-zinc-900/50 border-b border-zinc-800">
+                            <tr>
+                                <th class="text-left text-xs font-medium text-zinc-400 uppercase tracking-wider px-6 py-4">Company</th>
+                                <th class="text-left text-xs font-medium text-zinc-400 uppercase tracking-wider px-6 py-4">Industry</th>
+                                <th class="text-left text-xs font-medium text-zinc-400 uppercase tracking-wider px-6 py-4">Contact</th>
+                                <th class="text-left text-xs font-medium text-zinc-400 uppercase tracking-wider px-6 py-4">Tech Stack</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-800">
+                            <tr class="hover:bg-zinc-900/30 transition">
+                                <td class="px-6 py-4">
+                                    <div class="font-medium">TechFlow B.V.</div>
+                                    <div class="text-xs text-zinc-500">Amsterdam</div>
+                                </td>
+                                <td class="px-6 py-4 text-zinc-400">SaaS</td>
+                                <td class="px-6 py-4">
+                                    <div class="mono text-sm text-violet-400">jan@techflow.nl</div>
+                                    <div class="text-xs text-zinc-500">CEO</div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-block px-2 py-0.5 text-xs rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">React</span>
+                                    <span class="inline-block px-2 py-0.5 text-xs rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 ml-1">Node.js</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-zinc-900/30 transition">
+                                <td class="px-6 py-4">
+                                    <div class="font-medium">DataDriven</div>
+                                    <div class="text-xs text-zinc-500">Rotterdam</div>
+                                </td>
+                                <td class="px-6 py-4 text-zinc-400">Analytics</td>
+                                <td class="px-6 py-4">
+                                    <div class="mono text-sm text-violet-400">maria@datadriven.io</div>
+                                    <div class="text-xs text-zinc-500">Founder</div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-block px-2 py-0.5 text-xs rounded bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">Python</span>
+                                    <span class="inline-block px-2 py-0.5 text-xs rounded bg-orange-500/10 text-orange-400 border border-orange-500/20 ml-1">AWS</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-zinc-900/30 transition">
+                                <td class="px-6 py-4">
+                                    <div class="font-medium">CloudScale</div>
+                                    <div class="text-xs text-zinc-500">Utrecht</div>
+                                </td>
+                                <td class="px-6 py-4 text-zinc-400">Infrastructure</td>
+                                <td class="px-6 py-4">
+                                    <div class="mono text-sm text-violet-400">peter@cloudscale.nl</div>
+                                    <div class="text-xs text-zinc-500">CTO</div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-block px-2 py-0.5 text-xs rounded bg-violet-500/10 text-violet-400 border border-violet-500/20">Kubernetes</span>
+                                    <span class="inline-block px-2 py-0.5 text-xs rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 ml-1">Go</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-zinc-900/30 transition">
+                                <td class="px-6 py-4">
+                                    <div class="font-medium">FinTech NL</div>
+                                    <div class="text-xs text-zinc-500">Amsterdam</div>
+                                </td>
+                                <td class="px-6 py-4 text-zinc-400">Finance</td>
+                                <td class="px-6 py-4">
+                                    <div class="mono text-sm text-violet-400">sarah@fintech.nl</div>
+                                    <div class="text-xs text-zinc-500">CFO</div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-block px-2 py-0.5 text-xs rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Vue.js</span>
+                                    <span class="inline-block px-2 py-0.5 text-xs rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 ml-1">PostgreSQL</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <p class="text-sm text-zinc-500 mb-4">+ 496 more companies in the full database</p>
+                <button onclick="scrollToPricing()" class="btn btn-primary text-sm py-2 px-6">
+                    Get Full Database →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-24 border-t border-zinc-800/50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Simple Pricing</h2>
+                <p class="text-zinc-400">One-time payment. Instant download. No subscription.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <!-- Starter -->
+                <div class="card card-hover p-8">
+                    <div class="text-sm font-medium text-zinc-400 mb-2">Starter</div>
+                    <div class="flex items-baseline gap-1 mb-2">
+                        <span class="text-4xl font-bold">€99</span>
+                        <span class="text-zinc-500">one-time</span>
+                    </div>
+                    <p class="text-sm text-zinc-500 mb-6">Perfect for testing</p>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>100 Companies</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>150+ Emails</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>CSV + JSON</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-zinc-500">
+                            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                            <span>Tech stack data</span>
+                        </li>
+                    </ul>
+                    
+                    <button onclick="checkout('starter')" class="btn btn-secondary w-full">
+                        Buy Now
+                    </button>
+                </div>
+                
+                <!-- Professional -->
+                <div class="card p-8 relative border-violet-500/50 shadow-lg shadow-violet-500/5">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+                        <span class="px-3 py-1 text-xs font-medium bg-violet-500 text-white rounded-full">Most Popular</span>
+                    </div>
+                    
+                    <div class="text-sm font-medium text-violet-400 mb-2">Professional</div>
+                    <div class="flex items-baseline gap-1 mb-2">
+                        <span class="text-4xl font-bold">€199</span>
+                        <span class="text-zinc-500">one-time</span>
+                    </div>
+                    <p class="text-sm text-zinc-500 mb-6">Best value for agencies</p>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>300 Companies</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>500+ Emails</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>All formats + API</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>Tech stack + Revenue</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>LinkedIn profiles</span>
+                        </li>
+                    </ul>
+                    
+                    <button onclick="checkout('professional')" class="btn btn-primary w-full">
+                        Buy Now
+                    </button>
+                </div>
+                
+                <!-- Enterprise -->
+                <div class="card card-hover p-8">
+                    <div class="text-sm font-medium text-zinc-400 mb-2">Enterprise</div>
+                    <div class="flex items-baseline gap-1 mb-2">
+                        <span class="text-4xl font-bold">€499</span>
+                        <span class="text-zinc-500">one-time</span>
+                    </div>
+                    <p class="text-sm text-zinc-500 mb-6">Full database access</p>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>500+ Companies</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>850+ Emails</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>All formats + API</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>Full company profiles</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>Priority updates</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>Custom requests</span>
+                        </li>
+                    </ul>
+                    
+                    <button onclick="checkout('enterprise')" class="btn btn-secondary w-full">
+                        Buy Now
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8 text-sm text-zinc-500">
+                <p class="flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                    Secure payment via Stripe • Instant download
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-24 border-t border-zinc-800/50">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Questions?</h2>
+            
+            <div class="space-y-4">
+                <details class="card p-6 cursor-pointer group">
+                    <summary class="flex items-center justify-between font-medium">
+                        <span>How accurate are the emails?</span>
+                        <svg class="w-5 h-5 text-zinc-400 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </summary>
+                    <p class="mt-4 text-sm text-zinc-400">All emails are verified before delivery. We guarantee 95%+ deliverability. More than 5% bounces? Full refund.</p>
+                </details>
+                
+                <details class="card p-6 cursor-pointer group">
+                    <summary class="flex items-center justify-between font-medium">
+                        <span>What format is the data?</span>
+                        <svg class="w-5 h-5 text-zinc-400 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </summary>
+                    <p class="mt-4 text-sm text-zinc-400">CSV, JSON, and Excel formats included. Compatible with any CRM or email tool.</p>
+                </details>
+                
+                <details class="card p-6 cursor-pointer group">
+                    <summary class="flex items-center justify-between font-medium">
+                        <span>How often is data updated?</span>
+                        <svg class="w-5 h-5 text-zinc-400 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </summary>
+                    <p class="mt-4 text-sm text-zinc-400">We update the database monthly. Enterprise customers get priority updates.</p>
+                </details>
+                
+                <details class="card p-6 cursor-pointer group">
+                    <summary class="flex items-center justify-between font-medium">
+                        <span>Can I use this for cold email?</span>
+                        <svg class="w-5 h-5 text-zinc-400 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </summary>
+                    <p class="mt-4 text-sm text-zinc-400">Yes, but follow GDPR and local regulations. We recommend using a verified email sender.</p>
+                </details>
+                
+                <details class="card p-6 cursor-pointer group">
+                    <summary class="flex items-center justify-between font-medium">
+                        <span>Refund policy?</span>
+                        <svg class="w-5 h-5 text-zinc-400 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </summary>
+                    <p class="mt-4 text-sm text-zinc-400">30-day money-back guarantee. No questions asked.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 border-t border-zinc-800/50">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to start selling?</h2>
+            <p class="text-zinc-400 mb-8">Get instant access to verified B2B leads for Dutch tech companies.</p>
+            <button onclick="scrollToPricing()" class="btn btn-primary text-base py-3 px-8">
+                Download Database
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-zinc-800/50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-violet-700 flex items-center justify-center">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                        </svg>
+                    </div>
+                    <span class="font-semibold">Dutch Leads</span>
+                </div>
+                
+                <div class="flex items-center gap-6 text-sm text-zinc-500">
+                    <a href="#" class="hover:text-white transition">Privacy</a>
+                    <a href="#" class="hover:text-white transition">Terms</a>
+                    <a href="#" class="hover:text-white transition">Contact</a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8 text-xs text-zinc-600">
+                © 2026 Dutch Leads. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Supabase Auth -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script>
+        // Configuration (loaded from /api/config)
+        let SUPABASE_URL = null;
+        let SUPABASE_ANON_KEY = null;
+        let STRIPE_KEY = null;
+        let PRICES = {};
+        let supabase = null;
+        let stripe = null;
+        let currentUser = null;
+        
+        // Initialize
+        async function init() {
+            try {
+                const res = await fetch('/api/config');
+                const config = await res.json();
+                
+                SUPABASE_URL = config.supabaseUrl;
+                SUPABASE_ANON_KEY = config.supabaseAnonKey;
+                STRIPE_KEY = config.stripeKey;
+                PRICES = config.prices;
+                
+                // Initialize Supabase
+                if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+                    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                    
+                    // Check for existing session
+                    const { data: { session } } = await supabase.auth.getSession();
+                    if (session) {
+                        currentUser = session.user;
+                        updateUIForLoggedIn();
+                    }
+                    
+                    // Listen for auth changes
+                    supabase.auth.onAuthStateChange((event, session) => {
+                        if (event === 'SIGNED_IN') {
+                            currentUser = session.user;
+                            updateUIForLoggedIn();
+                        } else if (event === 'SIGNED_OUT') {
+                            currentUser = null;
+                            updateUIForLoggedOut();
+                        }
+                    });
+                }
+                
+                // Initialize Stripe
+                if (STRIPE_KEY && !STRIPE_KEY.includes('placeholder')) {
+                    stripe = Stripe(STRIPE_KEY);
+                }
+                
+            } catch (err) {
+                console.error('Init error:', err);
+            }
+        }
+        
+        // Google Sign In
+        async function signInWithGoogle() {
+            if (!supabase) {
+                alert('Authentication not configured. Using demo mode.');
+                currentUser = { id: 'demo', email: 'demo@example.com' };
+                updateUIForLoggedIn();
+                return;
+            }
+            
+            const { data, error } = await supabase.auth.signInWithOAuth({
+                provider: 'google',
+                options: {
+                    redirectTo: window.location.origin + '/success.html'
+                }
+            });
+            
+            if (error) {
+                console.error('Auth error:', error);
+                alert('Login failed: ' + error.message);
+            }
+        }
+        
+        // Sign Out
+        async function signOut() {
+            if (supabase) {
+                await supabase.auth.signOut();
+            }
+            currentUser = null;
+            updateUIForLoggedOut();
+        }
+        
+        // Update UI for logged in user
+        function updateUIForLoggedIn() {
+            const authBtn = document.getElementById('auth-btn');
+            if (authBtn) {
+                authBtn.innerHTML = `
+                    <span class="text-sm text-zinc-400">${currentUser.email}</span>
+                    <button onclick="signOut()" class="btn btn-secondary text-sm py-2 px-4 ml-2">Sign Out</button>
+                `;
+            }
+        }
+        
+        // Update UI for logged out user
+        function updateUIForLoggedOut() {
+            const authBtn = document.getElementById('auth-btn');
+            if (authBtn) {
+                authBtn.innerHTML = `
+                    <button onclick="signInWithGoogle()" class="btn btn-secondary text-sm py-2 px-4">
+                        <svg class="w-4 h-4 mr-2" viewBox="0 0 24 24">
+                            <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                        Sign in with Google
+                    </button>
+                `;
+            }
+        }
+        
+        // Scroll to pricing
+        function scrollToPricing() {
+            document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Checkout
+        async function checkout(plan) {
+            const btn = event.target;
+            const original = btn.textContent;
+            btn.textContent = 'Loading...';
+            btn.disabled = true;
+            
+            // Check if logged in
+            if (!currentUser) {
+                btn.textContent = original;
+                btn.disabled = false;
+                
+                // Show login modal
+                const shouldLogin = confirm('Please sign in to purchase. Sign in with Google?');
+                if (shouldLogin) {
+                    await signInWithGoogle();
+                }
+                return;
+            }
+            
+            try {
+                // Demo mode
+                if (!stripe || !PRICES[plan] || PRICES[plan].includes('placeholder')) {
+                    window.location.href = '/success.html?plan=' + plan + '&demo=true';
+                    return;
+                }
+                
+                const res = await fetch('/api/checkout', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + (await supabase?.auth.getSession())?.data?.session?.access_token
+                    },
+                    body: JSON.stringify({ plan, priceId: PRICES[plan] })
+                });
+                
+                const data = await res.json();
+                
+                if (data.url) {
+                    window.location.href = data.url;
+                } else if (data.sessionId) {
+                    await stripe.redirectToCheckout({ sessionId: data.sessionId });
+                }
+            } catch (err) {
+                console.error('Checkout error:', err);
+                alert('Payment error. Please try again.');
+            } finally {
+                btn.textContent = original;
+                btn.disabled = false;
+            }
+        }
+        
+        // Initialize on page load
+        init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+{
+  "category": "Dutch Tech Companies",
+  "count": 14,
+  "generated_at": "2026-02-25T02:52:27.915Z",
+  "leads": [
+    {
+      "name": "supermarkt",
+      "github": "https://github.com/supermarkt",
+      "avatar": "https://avatars.githubusercontent.com/u/117562168?v=4",
+      "repo": "supermarkt/checkjebon",
+      "stars": 212,
+      "language": "JavaScript",
+      "description": "Dutch supermarket prices and comparison tool",
+      "source": "github",
+      "type": "tech"
+    },
+    {
+      "name": "OpenTaal",
+      "github": "https://github.com/OpenTaal",
+      "avatar": "https://avatars.githubusercontent.com/u/3259196?v=4",
+      "repo": "OpenTaal/opentaal-wordlist",
+      "stars": 174,
+      "language": "JavaScript",
+      "description": "🇳🇱🇧🇪🇸🇷 Dutch word list by OpenTaal",
+      "source": "github",
+      "type": "tech"
+    },
+    {
+      "name": "NLeSC",
+      "github": "https://github.com/NLeSC",
+      "avatar": "https://avatars.githubusercontent.com/u/1705862?v=4",
+      "repo": "NLeSC/ahn-pointcloud-viewer",
+      "stars": 26,
+      "language": "JavaScript",
+      "description": "3D point cloud visualization of the Netherlands",
+      "source": "github",
+      "type": "tech"
+    },
+    {
+      "name": "MinBZK",
+      "github": "https://github.com/MinBZK",
+      "avatar": "https://avatars.githubusercontent.com/u/33843588?v=4",
+      "repo": "MinBZK/ai-validation",
+      "stars": 12,
+      "language": "JavaScript",
+      "description": "Team website for the AI Validation Team at the Ministry of the Interior and Kingdom Relations (MinBZK) in The Netherlands.",
+      "source": "github",
+      "type": "tech"
+    },
+    {
+      "name": "Geonovum",
+      "github": "https://github.com/Geonovum",
+      "avatar": "https://avatars.githubusercontent.com/u/2122138?v=4",
+      "repo": "Geonovum/sospilot",
+      "stars": 10,
+      "language": "JavaScript",
+      "description": "Sensor Observation Service (SOS) and data management for Air Quality data from RIVM The Netherlands",
+      "source": "github",
+      "type": "tech"
+    },
+    {
+      "name": "zimmerman-team",
+      "github": "https://github.com/zimmerman-team",
+      "avatar": "https://avatars.githubusercontent.com/u/1873871?v=4",
+      "repo": "zimmerman-team/OPENAID-IATI-PORTAL",
+      "stars": 5,
+      "language": "JavaScript",
+      "description": "IATI data visualisation platform for the Ministry of Foreign affairs in the Netherlands.",
+      "source": "github",
+      "type": "tech"
+    },
+    {
+      "name": "nens",
+      "github": "https://github.com/nens",
+      "avatar": "https://avatars.githubusercontent.com/u/826981?v=4",
+      "repo": "nens/geocoder",
+      "stars": 5,
+      "language": "JavaScript",
+      "description": "A reeeally simple geocoder/reverse geocoder for the Netherlands...",
+      "source": "github",
+      "type": "tech"
+    },
+    {
+      "name": "beeldengeluid",
+      "github": "https://github.com/beeldengeluid",
+      "avatar": "https://avatars.githubusercontent.com/u/1242122?v=4",
+      "repo": "beeldengeluid/audiovisual-researcher",
+      "stars": 4,
+      "language": "JavaScript",
+      "description": "AVResearcher is a prototype aimed at allowing media researchers to explore metadata associated with large numbers of audiovisual broadcasts. It allows them to compare and contrast the characteristics of search results for two topics, across time and in terms of content. Broadcasts can be searched and compared not only on the basis of traditional catalog descriptions, but also in terms of spoken content (subtitles), and social chatter (tweets associated with broadcasts). AVResearcher is a new and ongoing valorisation project at the Netherlands Institute for Sound and Vision.",
+      "source": "github",
+      "type": "tech"
+    },
+    {
+      "name": "RustFestEU",
+      "github": "https://github.com/RustFestEU",
+      "avatar": "https://avatars.githubusercontent.com/u/18737980?v=4",
+      "repo": "RustFestEU/netherlands.rustfest.eu",
+      "stars": 3,
+      "language": "JavaScript",
+      "description": null,
+      "source": "github",
+      "type": "tech"
+    },
+    {
+      "name": "mage2pro",
+      "github": "https://github.com/mage2pro",
+      "avatar": "https://avatars.githubusercontent.com/u/23271789?v=4",
+      "repo": "mage2pro/ginger-payments",
+      "stars": 3,
+      "language": "JavaScript",
+      "description": "Ginger Payments integration with Magento 2",
+      "source": "github",
+      "type": "tech"
+    },
+    {
+      "name": "thinktecture",
+      "github": "https://github.com/thinktecture",
+      "avatar": "https://avatars.githubusercontent.com/u/1458091?v=4",
+      "repo": "thinktecture/techorama-nl-2018-wasm-pwa",
+      "stars": 2,
+      "language": "JavaScript",
+      "description": "Samples for the WebAssembly & Progressive Web Apps session at Techorama NL 2018 in Ede, The Netherlands.",
+      "source": "github",
+      "type": "tech"
+    },
+    {
+      "name": "summerinthecity",
+      "github": "https://github.com/summerinthecity",
+      "avatar": "https://avatars.githubusercontent.com/u/6921096?v=4",
+      "repo": "summerinthecity/uhitool",
+      "stars": 2,
+      "language": "JavaScript",
+      "description": "Analyse the urban heat island effect for the Netherlands. Dimensional data analysis based on crossfilter, dc-js, and ampersandjs.",
+      "source": "github",
+      "type": "tech"
+    },
+    {
+      "name": "rubynl",
+      "github": "https://github.com/rubynl",
+      "avatar": "https://avatars.githubusercontent.com/u/57181470?v=4",
+      "repo": "rubynl/rubynl.org",
+      "stars": 2,
+      "language": "JavaScript",
+      "description": "The RubyNL.org website",
+      "source": "github",
+      "type": "tech"
+    },
+    {
+      "name": "paramander",
+      "github": "https://github.com/paramander",
+      "avatar": "https://avatars.githubusercontent.com/u/16972823?v=4",
+      "repo": "paramander/elm-netherlands-talk",
+      "stars": 1,
+      "language": "JavaScript",
+      "description": "Elm Netherlands Talk (Code build tooling)",
+      "source": "github",
+      "type": "tech"
+    }
+  ]
+}
